@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow - Demo Socket.IO</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+    #estado { padding: .6rem; background: #f2f2f2; border: 1px solid #222; }
+    li { margin: .35rem 0; font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <h1>TaskFlow Solutions: eventos en tiempo real</h1>
+  <p id="estado">Conectando...</p>
+  <ul id="eventos"></ul>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const estado = document.getElementById('estado');
+    const eventos = document.getElementById('eventos');
+    const socket = io();
+    const nombres = ['tarea:creada', 'tarea:actualizada', 'tarea:eliminada', 'tarea:estado_actualizado', 'tarea:asignada'];
+    socket.on('connect', () => { estado.textContent = `Conectado: ${socket.id}`; });
+    socket.on('disconnect', () => { estado.textContent = 'Desconectado'; });
+    nombres.forEach((nombre) => socket.on(nombre, (data) => {
+      const item = document.createElement('li');
+      item.textContent = `${new Date().toLocaleTimeString()} | ${nombre} | ${JSON.stringify(data)}`;
+      eventos.prepend(item);
+    }));
+  </script>
+</body>
+</html>

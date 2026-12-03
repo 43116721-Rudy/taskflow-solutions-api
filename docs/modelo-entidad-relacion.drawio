@@ -1,0 +1,12 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T00:00:00.000Z" agent="TaskFlow Solutions" version="24.7.17" type="device">
+  <diagram id="er" name="Modelo entidad-relacion">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="usuarios" value="&lt;b&gt;USUARIOS&lt;/b&gt;&lt;hr&gt;PK id : INT&lt;br&gt;nombre : VARCHAR(100)&lt;br&gt;correo : VARCHAR(150) UNIQUE&lt;br&gt;estado : ENUM&lt;br&gt;fecha_creacion : TIMESTAMP&lt;br&gt;fecha_actualizacion : TIMESTAMP" style="shape=swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="100" y="220" width="280" height="230" as="geometry"/></mxCell>
+        <mxCell id="tareas" value="&lt;b&gt;TAREAS&lt;/b&gt;&lt;hr&gt;PK id : INT&lt;br&gt;titulo : VARCHAR(150)&lt;br&gt;descripcion : TEXT NULL&lt;br&gt;prioridad : ENUM&lt;br&gt;estado : ENUM&lt;br&gt;FK usuario_id : INT NULL&lt;br&gt;fecha_creacion : TIMESTAMP&lt;br&gt;fecha_actualizacion : TIMESTAMP" style="shape=swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="650" y="180" width="300" height="250" as="geometry"/></mxCell>
+        <mxCell id="rel" value="1 : N&#xa;un usuario puede tener&#xa;varias tareas; una tarea&#xa;puede estar sin asignar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;endArrow=ERmany;" edge="1" parent="1" source="usuarios" target="tareas"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

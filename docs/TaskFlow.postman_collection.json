@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "TaskFlow Solutions API",
+    "description": "Colección funcional para probar la API RESTful TaskFlow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "usuario_id", "value": "1" },
+    { "key": "tarea_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Estado del servidor",
+      "item": [
+        { "name": "Bienvenida", "request": { "method": "GET", "url": "{{base_url}}/" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Health check", "request": { "method": "GET", "url": "{{base_url}}/api/health" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Gestión de usuarios",
+      "item": [
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": "{{base_url}}/api/usuarios" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Consultar usuario", "request": { "method": "GET", "url": "{{base_url}}/api/usuarios/{{usuario_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Registrar usuario", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Usuario Postman\",\n  \"correo\": \"postman-{{$timestamp}}@example.com\",\n  \"estado\": \"activo\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/usuarios" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 201', () => pm.expect(pm.response.code).to.eql(201));", "if (pm.response.code === 201) pm.environment.set('usuario_id', pm.response.json().data.id);"] } }] },
+        { "name": "Actualizar usuario", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Usuario Postman Actualizado\",\n  \"correo\": \"postman-actualizado-{{$timestamp}}@example.com\",\n  \"estado\": \"activo\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/usuarios/{{usuario_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Cambiar estado de usuario", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"estado\":\"activo\"}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/usuarios/{{usuario_id}}/estado" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Tareas del usuario", "request": { "method": "GET", "url": "{{base_url}}/api/usuarios/{{usuario_id}}/tareas?page=1&limit=10" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Gestión de tareas",
+      "item": [
+        { "name": "Listar tareas", "request": { "method": "GET", "url": "{{base_url}}/api/tareas" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Consultar tarea", "request": { "method": "GET", "url": "{{base_url}}/api/tareas/{{tarea_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Registrar tarea", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Tarea creada desde Postman\",\n  \"descripcion\": \"Ejemplo funcional\",\n  \"prioridad\": \"media\",\n  \"estado\": \"pendiente\",\n  \"usuario_id\": {{usuario_id}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 201', () => pm.expect(pm.response.code).to.eql(201));", "if (pm.response.code === 201) pm.environment.set('tarea_id', pm.response.json().data.id);"] } }] },
+        { "name": "Actualizar tarea completa", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Tarea actualizada desde Postman\",\n  \"descripcion\": \"Descripción actualizada\",\n  \"prioridad\": \"alta\",\n  \"estado\": \"en_proceso\",\n  \"usuario_id\": {{usuario_id}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas/{{tarea_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Eliminar tarea", "request": { "method": "DELETE", "url": "{{base_url}}/api/tareas/{{tarea_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 204', () => pm.expect(pm.response.code).to.eql(204));"] } }] }
+      ]
+    },
+    {
+      "name": "Asignación de tareas",
+      "item": [
+        { "name": "Asignar tarea", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario_id\":{{usuario_id}}}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas/{{tarea_id}}/asignar" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Desasignar tarea", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario_id\":null}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas/{{tarea_id}}/asignar" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Actualización de estados",
+      "item": [
+        { "name": "Completar tarea", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"estado\":\"completado\"}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas/{{tarea_id}}/estado" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Filtros y búsqueda",
+      "item": [
+        { "name": "Por estado", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?estado=pendiente" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));", "pm.response.json().data.forEach(t => pm.expect(t.estado).to.eql('pendiente')); "] } }] },
+        { "name": "Por prioridad", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?prioridad=alta" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Por usuario", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?usuario_id={{usuario_id}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] },
+        { "name": "Combinados y paginación", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?estado=pendiente&prioridad=alta&page=1&limit=5" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));", "pm.expect(pm.response.json().pagination.limit).to.eql(5);"] } }] },
+        { "name": "Búsqueda por título", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?buscar=base" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.expect(pm.response.code).to.eql(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Pruebas de errores",
+      "item": [
+        { "name": "Tarea sin título", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"prioridad\":\"media\"}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/api/tareas" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.expect(pm.response.code).to.eql(400));"] } }] },
+        { "name": "Tarea inexistente", "request": { "method": "GET", "url": "{{base_url}}/api/tareas/999999" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 404', () => pm.expect(pm.response.code).to.eql(404));"] } }] },
+        { "name": "Filtro inválido", "request": { "method": "GET", "url": "{{base_url}}/api/tareas?estado=incorrecto" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.expect(pm.response.code).to.eql(400));"] } }] }
+      ]
+    }
+  ]
+}
